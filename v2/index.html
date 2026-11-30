@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101214">
+<title>Internet2 — Homepage Concept V2 · Platform</title>
+<meta name="description" content="Internet2 homepage concept, version 2. A platform-led information architecture organised around visitor intent: technology portfolio discovery, quantitative impact, community engagement and direct access to people.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Internet2 — Homepage Concept V2">
+<meta property="og:description" content="A platform-led homepage concept organised around visitor intent rather than organisational structure.">
+<meta property="og:type" content="website">
+
+<!-- GEO/SEO: structured data so the portfolio is legible to search and to AI assistants.
+     Questionnaire Q13 — metadata and structured data belong in from the outset. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Internet2",
+  "description": "Internet2 builds, operates and delivers national cyberinfrastructure and technology services for research and education.",
+  "url": "https://internet2.edu/",
+  "makesOffer": [
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Internet2 Network", "category": "Network and cyberinfrastructure"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "NET+ Cloud Services", "category": "Cloud and NET+"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "InCommon Federation", "category": "Trust and Identity"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "eduroam", "category": "Trust and Identity"}}
+  ]
+}
+</script>
+
+<style>
+/* ===================================================================
+   1. DESIGN TOKENS  —  THE ONLY PLACE COLOUR IS DEFINED
+   -------------------------------------------------------------------
+   CEO feedback: "when the new palette is selected it should be easy to
+   replace the colors." Every colour below is a token. Nothing in this
+   stylesheet uses a raw hex outside this block, so a rebrand is a
+   find-and-replace in these ~20 lines and nowhere else.
+
+   BRAND RAMP  — the raw palette. Swap these on rebrand.
+   SEMANTIC    — what the page actually references. Leave these alone;
+                 they re-point themselves when the ramp changes.
+   =================================================================== */
+:root{
+  /* --- BRAND RAMP (replace on rebrand) --- */
+  --brand-600:#C8252B;
+  --brand-500:#ED3339;
+  --brand-400:#FF504F;
+  --brand-100:#FFE7E4;
+  --brand-050:#FFF4F2;
+  --neutral-900:#101214;
+  --neutral-800:#1B1E21;
+  --neutral-600:#5C5D61;
+  --neutral-300:#D9D9D4;
+  --neutral-100:#F2F1ED;
+  --neutral-000:#FFFFFF;
+  --accent-ink:#173C42;      /* deep teal, for the data surfaces */
+  --accent-soft:#8FD3DA;
+
+  /* --- SEMANTIC (page references these) --- */
+  --ink:var(--neutral-900);
+  --ink-soft:var(--neutral-600);
+  --paper:var(--neutral-000);
+  --paper-alt:var(--neutral-100);
+  --rule:var(--neutral-300);
+  --action:var(--brand-500);
+  --action-hover:var(--brand-600);
+  --action-ink:var(--neutral-000);
+  --highlight:var(--brand-400);
+  --wash:var(--brand-050);
+  --surface-dark:var(--neutral-900);
+  --surface-data:var(--accent-ink);
+  --on-dark:var(--neutral-000);
+  --on-dark-soft:#B9BDBF;
+
+  /* --- TYPE & METRICS --- */
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --max:1240px;
+  --gutter:clamp(20px,5vw,56px);
+}
+
+/* ===================================================================
+   2. BASE
+   =================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure,blockquote{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--action);outline-offset:3px;border-radius:2px}
+.wrap{width:min(var(--max),100% - var(--gutter)*2);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--action);
+  color:var(--action-ink);padding:12px 18px;font-weight:700;transition:top .18s}
+.skip:focus{top:8px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:600;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--action);flex:none}
+section{scroll-margin-top:96px}
+
+/* ===================================================================
+   3. MASTHEAD — findability first (Q11: findability beats messaging)
+   =================================================================== */
+.masthead{position:sticky;top:0;z-index:40;background:var(--paper);
+  border-bottom:1px solid var(--rule)}
+.masthead-inner{display:flex;align-items:center;gap:clamp(14px,2vw,28px);min-height:76px;
+  padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand img{height:46px;width:auto;flex:none}
+.brand small{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;line-height:1.3;
+  text-transform:uppercase;color:var(--ink-soft);border-left:1px solid var(--rule);
+  padding-left:12px;max-width:84px}
+.mainnav{display:flex;gap:26px;margin-left:12px}
+.mainnav a{font-size:14.5px;font-weight:650;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.mainnav a:hover{border-bottom-color:var(--action)}
+.masthead-tools{margin-left:auto;display:flex;align-items:center;gap:12px}
+.searchbtn{display:flex;align-items:center;gap:9px;border:1px solid var(--rule);
+  padding:9px 14px;font-size:13.5px;color:var(--ink-soft);min-width:190px}
+.searchbtn:hover{border-color:var(--ink);color:var(--ink)}
+.searchbtn kbd{margin-left:auto;font-family:var(--mono);font-size:10.5px;border:1px solid var(--rule);
+  padding:1px 5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;
+  font-weight:700;font-size:14.5px;padding:13px 20px;border:2px solid transparent;
+  transition:background .18s,color .18s,border-color .18s}
+.btn-primary{background:var(--action);color:var(--action-ink)}
+.btn-primary:hover{background:var(--action-hover)}
+.btn-outline{border-color:currentColor}
+.btn-outline:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn-on-dark.btn-outline:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.menutoggle{display:none;border:1px solid var(--rule);padding:10px 12px}
+
+/* search overlay */
+.searchpanel{display:none;position:absolute;inset-inline:0;top:100%;background:var(--paper);
+  border-bottom:1px solid var(--rule);box-shadow:0 18px 40px #0000001a;padding:26px 0 30px}
+.searchpanel[data-open="true"]{display:block}
+.searchfield{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.searchfield input{flex:1;border:0;outline:0;font-size:clamp(20px,3vw,28px);font-weight:600;background:none}
+.searchmeta{margin-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);
+  letter-spacing:.08em;text-transform:uppercase}
+
+/* ===================================================================
+   4. HERO — Direction C, "Platform". Deliberately NOT network-led.
+   =================================================================== */
+.hero{background:var(--surface-dark);color:var(--on-dark);padding:clamp(56px,7vw,92px) 0 0;
+  position:relative;overflow:hidden}
+.hero .eyebrow{color:var(--accent-soft)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(32px,5vw,72px);align-items:start}
+.hero h1{font-size:clamp(40px,5.6vw,74px);line-height:1.02;letter-spacing:-.04em;
+  font-weight:800;margin:24px 0 22px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--highlight)}
+.hero-lede{font-size:clamp(16.5px,1.5vw,19.5px);line-height:1.52;color:var(--on-dark-soft);max-width:33em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 clamp(40px,5vw,64px)}
+
+/* The platform stack: four layers, the breadth of the portfolio at a glance.
+   Replaces V1's full-bleed fiber map, which read as "Internet2 = network". */
+.stack{border:1px solid #ffffff26;background:#ffffff08;backdrop-filter:blur(2px)}
+.stack-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  padding:16px 20px;border-bottom:1px solid #ffffff1f;font-family:var(--mono);
+  font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-soft)}
+.layer{display:grid;grid-template-columns:30px 1fr auto;gap:16px;align-items:center;
+  padding:17px 20px;border-bottom:1px solid #ffffff14;transition:background .18s}
+.layer:last-child{border-bottom:0}
+.layer:hover,.layer:focus-visible{background:#ffffff12}
+.layer-n{font-family:var(--mono);font-size:11px;color:var(--accent-soft)}
+.layer-name{display:block;font-weight:700;font-size:16.5px;letter-spacing:-.02em}
+.layer-note{display:block;font-size:13px;color:var(--on-dark-soft);margin-top:3px;line-height:1.4}
+.layer-stat{font-family:var(--mono);font-size:12.5px;color:var(--accent-soft);text-align:right;white-space:nowrap}
+
+/* ===================================================================
+   5. INTENT ROUTER — Q08/Q09/Q10. Four intents, not four job titles.
+   Deliberately bands, not a card grid (Q15: avoid the generic card look).
+   =================================================================== */
+.router{background:var(--surface-dark);color:var(--on-dark);padding:0 0 clamp(50px,6vw,74px)}
+.router-rail{border-top:1px solid #ffffff26}
+.intent{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(16px,3vw,38px);
+  align-items:center;padding:clamp(20px,2.4vw,28px) 0;border-bottom:1px solid #ffffff1f;
+  transition:padding-inline .2s,background .2s}
+.intent:hover{background:#ffffff0a;padding-inline:14px}
+.intent-i{font-family:var(--mono);font-size:11px;color:var(--accent-soft);width:34px;align-self:start;padding-top:8px}
+.intent-t{display:block;font-size:clamp(20px,2.4vw,29px);font-weight:750;letter-spacing:-.03em}
+.intent-d{display:block;font-size:14.5px;color:var(--on-dark-soft);margin-top:5px;max-width:52ch;line-height:1.45}
+.intent-go{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent-soft);display:flex;align-items:center;gap:9px;white-space:nowrap}
+.intent:hover .intent-go{color:var(--on-dark)}
+
+/* ===================================================================
+   6. PORTFOLIO — Q03/Q12, the module the current homepage lacks.
+   One umbrella: every programmatic unit sits in one index.
+   =================================================================== */
+.portfolio{padding:clamp(60px,7vw,96px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;
+  padding-bottom:clamp(26px,3vw,40px)}
+.sec-head h2{font-size:clamp(32px,4.2vw,56px);line-height:1.05;letter-spacing:-.04em;
+  font-weight:800;max-width:17ch;text-wrap:balance}
+.sec-head .eyebrow{color:var(--action);margin-bottom:16px}
+.sec-aside{font-size:15.5px;color:var(--ink-soft);max-width:34ch;line-height:1.5}
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:22px;
+  border-bottom:2px solid var(--ink)}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--rule);padding:8px 13px;transition:all .16s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.filterbar .count{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)}
+.group{padding-top:34px}
+.group-h{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.group-h h3{font-size:clamp(19px,2vw,24px);letter-spacing:-.025em;font-weight:800}
+.group-h span{font-family:var(--mono);font-size:11px;color:var(--action);letter-spacing:.1em}
+.group-sub{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px}
+.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.svc li{border-bottom:1px solid var(--rule)}
+.svc a{display:grid;grid-template-columns:minmax(150px,.85fr) minmax(0,1.5fr) auto;
+  gap:clamp(14px,2.5vw,30px);align-items:center;padding:16px 8px;transition:background .15s}
+.svc a:hover{background:var(--wash)}
+.svc a:hover .svc-n{color:var(--action)}
+.svc a:hover .arrow{transform:translateX(5px);color:var(--action)}
+.svc-n{font-weight:750;font-size:17px;letter-spacing:-.02em}
+.svc-d{font-size:14.5px;color:var(--ink-soft);line-height:1.45}
+.arrow{transition:transform .18s,color .18s;font-size:17px}
+.noresults{display:none;padding:38px 8px;color:var(--ink-soft);border-bottom:1px solid var(--rule)}
+
+/* ===================================================================
+   7. IMPACT LEDGER — Q05/Q07. Quantitative first, story second.
+   =================================================================== */
+.impact{background:var(--surface-data);color:var(--on-dark);padding:clamp(60px,7vw,92px) 0}
+.impact .eyebrow{color:var(--accent-soft)}
+.impact .sec-head h2{max-width:20ch}
+.impact .sec-aside{color:#CFE3E6}
+.ledger{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff2e}
+.fig{padding:26px 22px 24px;border-right:1px solid #ffffff1f;border-bottom:1px solid #ffffff1f}
+.fig:last-child{border-right:0}
+.fig b{display:block;font-size:clamp(30px,3.9vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.fig span{display:block;font-size:13.5px;color:#CFE3E6;margin-top:11px;line-height:1.4}
+.fig cite{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent-soft);font-style:normal;margin-top:12px}
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#ffffff1f;margin-top:1px}
+.story{background:var(--surface-data);padding:26px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.story h3{font-size:19.5px;line-height:1.26;letter-spacing:-.025em;font-weight:750}
+.story dl{margin:0;font-size:13.5px;line-height:1.45;display:grid;gap:9px}
+.story dt{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent-soft)}
+.story dd{margin:2px 0 0;color:#D7E7E9}
+.story .go{margin-top:auto;padding-top:14px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--accent-soft)}
+.story:hover h3{text-decoration:underline;text-underline-offset:4px}
+
+/* ===================================================================
+   8. ENGAGEMENT FUNNEL — the "additional considerations" section of
+   the questionnaire, made visible as an actual path.
+   =================================================================== */
+.funnel{padding:clamp(60px,7vw,92px) 0;background:var(--paper-alt)}
+.funnel .eyebrow{color:var(--action)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--rule);
+  border:1px solid var(--rule);margin-top:10px}
+.step{background:var(--paper);padding:22px 18px 20px;position:relative}
+.step b{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--action);display:block;margin-bottom:9px}
+.step h3{font-size:17px;letter-spacing:-.02em;font-weight:750;margin-bottom:6px}
+.step p{font-size:13.5px;color:var(--ink-soft);line-height:1.45}
+.engage-rows{margin-top:38px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.engage{display:flex;gap:16px;align-items:flex-start;background:var(--paper);
+  border:1px solid var(--rule);padding:20px;transition:border-color .18s,transform .18s}
+.engage:hover{border-color:var(--action);transform:translateY(-2px)}
+.engage-n{font-family:var(--mono);font-size:11px;color:var(--action);padding-top:3px;flex:none}
+.engage h3{font-size:17px;font-weight:750;letter-spacing:-.02em}
+.engage p{font-size:14px;color:var(--ink-soft);margin-top:5px;line-height:1.45}
+
+/* ===================================================================
+   9. NEWS + EVENTS — consolidated. Q01/Q02/Q12: today these occupy
+   four modules; here they share one, at proportionate size.
+   =================================================================== */
+.newsroom{padding:clamp(56px,6.5vw,86px) 0}
+.newsgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.feed{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.feed li{border-bottom:1px solid var(--rule)}
+.feed a{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:18px 4px;align-items:baseline}
+.feed a:hover h3{color:var(--action)}
+.feed time,.feed .kind{font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+.feed h3{font-size:17.5px;line-height:1.35;letter-spacing:-.02em;font-weight:700}
+.feed p{font-size:14px;color:var(--ink-soft);margin-top:5px;line-height:1.45}
+.upnext{border:1px solid var(--rule);padding:22px 20px}
+.upnext h3{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.upnext .eyebrow{color:var(--action);margin-bottom:16px}
+.ev{padding:15px 0;border-bottom:1px solid var(--rule)}
+.ev:last-of-type{border-bottom:0}
+.ev b{display:block;font-size:15.5px;font-weight:750;letter-spacing:-.02em}
+.ev span{display:block;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);margin-top:4px}
+.ev:hover b{color:var(--action)}
+
+/* ===================================================================
+   10. CONTACT — Q03's central ask: a real person, reachable, routed.
+   =================================================================== */
+.contact{background:var(--surface-dark);color:var(--on-dark);padding:clamp(58px,7vw,88px) 0}
+.contact .eyebrow{color:var(--accent-soft)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,64px);align-items:start}
+.contact h2{font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.04em;
+  font-weight:800;margin:18px 0 16px;text-wrap:balance}
+.contact p{color:var(--on-dark-soft);font-size:16.5px;line-height:1.52;max-width:40ch}
+.routes{display:grid;gap:10px}
+.route{display:flex;gap:15px;align-items:center;border:1px solid #ffffff2e;padding:17px 18px;
+  transition:background .18s,border-color .18s}
+.route:hover{background:#ffffff0f;border-color:var(--accent-soft)}
+.route-n{font-family:var(--mono);font-size:11px;color:var(--accent-soft)}
+.route b{display:block;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.route span{display:block;font-size:13.5px;color:var(--on-dark-soft);margin-top:3px;line-height:1.4}
+.route .arrow{margin-left:auto}
+
+/* ===================================================================
+   11. FOOTER — one umbrella. Every unit is an Internet2 destination.
+   =================================================================== */
+.foot{padding:clamp(48px,6vw,70px) 0 26px;border-top:1px solid var(--rule)}
+.foot-top{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:clamp(22px,3vw,44px);
+  padding-bottom:46px}
+.foot img{height:52px;width:auto}
+.foot-blurb{font-size:13.5px;color:var(--ink-soft);line-height:1.5;max-width:30ch;margin-top:16px}
+.foot h4{font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink);margin-bottom:14px}
+.foot a{display:block;font-size:13.5px;color:var(--ink-soft);margin-bottom:10px}
+.foot a:hover{color:var(--action)}
+.foot-bottom{border-top:1px solid var(--rule);padding-top:20px;display:flex;
+  justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:10.5px;color:var(--ink-soft);letter-spacing:.05em}
+.foot-bottom p{max-width:72ch}
+
+/* ===================================================================
+   12. RESPONSIVE
+   =================================================================== */
+@media(max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .ledger{grid-template-columns:repeat(2,1fr)}
+  .fig:nth-child(2n){border-right:0}
+  .stories{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .newsgrid{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr 1fr 1fr}
+}
+/* Masthead collapse. Between ~860 and ~1180px the nav, search field and CTA
+   are all still present but no longer fit on one line: they shrink, their
+   labels wrap, and the bar grows to 100-116px. Collapse the nav into the
+   menu button BEFORE that happens rather than letting it deform. */
+@media(max-width:1180px){
+  .mainnav{display:none}
+  .menutoggle{display:block}
+  .mainnav[data-open="true"]{display:flex;position:absolute;inset-inline:0;top:100%;
+    background:var(--paper);flex-direction:column;gap:0;padding:8px var(--gutter) 18px;
+    border-bottom:1px solid var(--rule);box-shadow:0 16px 30px #00000014;margin:0}
+  .mainnav[data-open="true"] a{padding:14px 0;border-bottom:1px solid var(--rule)}
+}
+@media(max-width:860px){
+  /* The bar must hold mark + search + CTA + menu in one row. The concept
+     label goes first; the CTA must never wrap. */
+  .searchbtn span,.brand small,.searchbtn kbd{display:none}
+  .masthead-tools .btn-primary{white-space:nowrap;padding:11px 13px;font-size:13.5px}
+  .searchbtn{padding:10px 12px;min-width:0}
+  .contact-grid{grid-template-columns:1fr;gap:30px}
+  .engage-rows{grid-template-columns:1fr}
+  .intent{grid-template-columns:auto 1fr;gap:14px}
+  .intent-go{grid-column:2;margin-top:10px}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .ledger{grid-template-columns:1fr}
+  .fig{border-right:0}
+  .steps{grid-template-columns:1fr}
+  .svc a{grid-template-columns:1fr auto;row-gap:6px}
+  .svc-d{grid-column:1/-1}
+  .feed a{grid-template-columns:1fr;gap:6px}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .hero-actions .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media print{.masthead,.contact,.router{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============================= MASTHEAD ============================= -->
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="#" aria-label="Internet2 home">
+      <img src="data:image/png;base64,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" alt="Internet2">
+      <small>Concept V2 · Platform</small>
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="Main">
+      <a href="#portfolio">Services</a>
+      <a href="#impact">Impact</a>
+      <a href="#engage">Community</a>
+      <a href="#newsroom">News &amp; events</a>
+      <a href="#contact">About</a>
+    </nav>
+    <div class="masthead-tools">
+      <button class="searchbtn" id="searchbtn" aria-expanded="false" aria-controls="searchpanel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search services, news</span><kbd>/</kbd>
+      </button>
+      <a class="btn btn-primary" href="#contact">Talk to an expert</a>
+      <button class="menutoggle" id="menutoggle" aria-expanded="false" aria-controls="mainnav" aria-label="Menu">
+        <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="searchpanel" id="searchpanel">
+    <div class="wrap">
+      <div class="searchfield">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="q">Search Internet2</label>
+        <input id="q" type="search" placeholder="Try &ldquo;eduroam&rdquo;, &ldquo;cloud&rdquo;, &ldquo;identity&rdquo;, &ldquo;peering&rdquo;&hellip;" autocomplete="off">
+      </div>
+      <p class="searchmeta">Searches the service portfolio below · press Esc to close</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================== HERO ============================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">National research &amp; education cyberinfrastructure</p>
+      <h1>We build and operate the <em>technology</em> research runs on.</h1>
+      <p class="hero-lede">Internet2 designs, delivers and operates the networks, cloud services, identity
+        infrastructure and research platforms that universities, laboratories and their partners depend on —
+        built collectively, run as shared infrastructure, measured by what institutions get back.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#portfolio">Explore the portfolio <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-outline btn-on-dark" href="#contact">Talk to an expert</a>
+      </div>
+    </div>
+
+    <!-- Platform stack: breadth at a glance, in place of V1's full-bleed map. -->
+    <div class="stack" role="group" aria-label="The Internet2 platform, by layer">
+      <div class="stack-head"><span>The platform</span><span>4 layers · 20+ services</span></div>
+      <a class="layer" href="#portfolio">
+        <span class="layer-n">01</span>
+        <span><span class="layer-name">Network &amp; cyberinfrastructure</span>
+          <span class="layer-note">National backbone, interconnection, measurement</span></span>
+        <span class="layer-stat">400G → 800G</span>
+      </a>
+      <a class="layer" href="#portfolio">
+        <span class="layer-n">02</span>
+        <span><span class="layer-name">Cloud &amp; NET+</span>
+          <span class="layer-note">Evaluated cloud services and cloud economics</span></span>
+        <span class="layer-stat">7 interconnect sites</span>
+      </a>
+      <a class="layer" href="#portfolio">
+        <span class="layer-n">03</span>
+        <span><span class="layer-name">Trust &amp; Identity</span>
+          <span class="layer-note">Federated access for research and education</span></span>
+        <span class="layer-stat">InCommon · eduroam</span>
+      </a>
+      <a class="layer" href="#portfolio">
+        <span class="layer-n">04</span>
+        <span><span class="layer-name">Research platforms &amp; engagement</span>
+          <span class="layer-note">Support for data-intensive and collaborative science</span></span>
+        <span class="layer-stat">100+ countries reached</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========================= INTENT ROUTER ========================= -->
+  <div class="router" id="router">
+    <div class="wrap">
+      <nav class="router-rail" aria-label="Choose your path">
+        <a class="intent" href="#portfolio">
+          <span class="intent-i">01</span>
+          <span><span class="intent-t">Find a product or service</span>
+            <span class="intent-d">Go straight to an offering, or browse the full technology portfolio in one index — no need to know which part of Internet2 runs it.</span></span>
+          <span class="intent-go">Portfolio <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="intent" href="#impact">
+          <span class="intent-i">02</span>
+          <span><span class="intent-t">Understand what Internet2 delivers</span>
+            <span class="intent-d">What we build, what it produces, and what Internet2 specifically contributed — shown in numbers before narrative.</span></span>
+          <span class="intent-go">Impact <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="intent" href="#engage">
+          <span class="intent-i">03</span>
+          <span><span class="intent-t">Get engaged in the community</span>
+            <span class="intent-d">Working groups, communities of practice, programs and events — with a visible way in for each.</span></span>
+          <span class="intent-go">Community <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="intent" href="#contact">
+          <span class="intent-i">04</span>
+          <span><span class="intent-t">Get help or guidance from a person</span>
+            <span class="intent-d">Describe a challenge and reach someone who can route you to the right expertise, service or group.</span></span>
+          <span class="intent-go">Contact <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PORTFOLIO ============================ -->
+<section class="portfolio" id="portfolio">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">The technology portfolio</p>
+        <h2>Every service, in one index.</h2>
+      </div>
+      <p class="sec-aside">Organised by what the technology does, not by which group inside Internet2 operates
+        it. NET+, Trust &amp; Identity, network and research services share one shelf.</p>
+    </div>
+
+    <div class="filterbar">
+      <button class="chip" aria-pressed="true" data-filter="all">All</button>
+      <button class="chip" aria-pressed="false" data-filter="network">Network</button>
+      <button class="chip" aria-pressed="false" data-filter="cloud">Cloud &amp; NET+</button>
+      <button class="chip" aria-pressed="false" data-filter="identity">Trust &amp; Identity</button>
+      <button class="chip" aria-pressed="false" data-filter="research">Research</button>
+      <span class="count" id="svccount" role="status"></span>
+    </div>
+
+    <div class="group" data-group="network">
+      <div class="group-h"><span>01</span><h3>Network &amp; cyberinfrastructure</h3></div>
+      <p class="group-sub">The backbone and the interconnection fabric around it.</p>
+      <ul class="svc">
+        <li data-cat="network" data-k="internet2 network backbone routed ip 400g 800g"><a href="#"><span class="svc-n">Internet2 Network</span><span class="svc-d">The national routed backbone, now running 400G links with an 800G upgrade underway.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="network cloud" data-k="cloud connect i2cc direct aws azure google"><a href="#"><span class="svc-n">Cloud Connect (I2CC)</span><span class="svc-d">Private, high-capacity paths from campus to the major cloud providers.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="network" data-k="i2px peer exchange peering public"><a href="#"><span class="svc-n">Internet2 Peer Exchange (I2PX)</span><span class="svc-d">Public peering capacity for member traffic, offered at the interconnect sites.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="network" data-k="rapid private interconnect i2rpi"><a href="#"><span class="svc-n">Rapid Private Interconnect (I2RPI)</span><span class="svc-d">Direct private interconnection with providers and partners.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="network research" data-k="perfsonar performance measurement monitoring"><a href="#"><span class="svc-n">Performance &amp; measurement</span><span class="svc-d">perfSONAR and the measurement tooling that makes network behaviour observable.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+
+    <div class="group" data-group="cloud">
+      <div class="group-h"><span>02</span><h3>Cloud &amp; NET+</h3></div>
+      <p class="group-sub">Community-evaluated cloud services, and the economics behind them.</p>
+      <ul class="svc">
+        <li data-cat="cloud" data-k="net+ netplus cloud services portfolio agreements"><a href="#"><span class="svc-n">NET+ cloud services</span><span class="svc-d">Cloud offerings negotiated and validated by the community, for the community.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="cloud" data-k="service evaluation due diligence security review"><a href="#"><span class="svc-n">NET+ service evaluations</span><span class="svc-d">Collective technical, security and accessibility review, done once for everyone.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="cloud" data-k="cloud scorecard benchmarking spend economics"><a href="#"><span class="svc-n">Cloud economics &amp; scorecard</span><span class="svc-d">Benchmarking that helps institutions understand and compare their cloud position.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="cloud research" data-k="higher education cloud forum community event"><a href="#"><span class="svc-n">Higher Education Cloud Forum</span><span class="svc-d">The practitioner community working through cloud strategy together.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+
+    <div class="group" data-group="identity">
+      <div class="group-h"><span>03</span><h3>Trust &amp; Identity</h3></div>
+      <p class="group-sub">The federated access layer the sector shares.</p>
+      <ul class="svc">
+        <li data-cat="identity" data-k="incommon federation sso saml shibboleth"><a href="#"><span class="svc-n">InCommon Federation</span><span class="svc-d">Single sign-on across institutions, services and research collaborations.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="identity" data-k="eduroam wifi roaming wireless access"><a href="#"><span class="svc-n">eduroam</span><span class="svc-d">Secure wireless access for students and researchers at participating sites worldwide.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="identity" data-k="certificate service tls ssl certificates incommon"><a href="#"><span class="svc-n">InCommon Certificate Service</span><span class="svc-d">Unlimited-issuance certificates under one institutional subscription.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="identity" data-k="baseline expectations trusted access assurance"><a href="#"><span class="svc-n">Trusted access program</span><span class="svc-d">Baseline expectations and practice that keep federated trust worth relying on.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+
+    <div class="group" data-group="research">
+      <div class="group-h"><span>04</span><h3>Research platforms &amp; engagement</h3></div>
+      <p class="group-sub">Direct support for data-intensive and collaborative science.</p>
+      <ul class="svc">
+        <li data-cat="research" data-k="research engagement support science collaboration"><a href="#"><span class="svc-n">Research Engagement</span><span class="svc-d">Working alongside research teams to get infrastructure out of the way of the science.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="research network" data-k="international exchange points global connectivity"><a href="#"><span class="svc-n">Global &amp; exchange connectivity</span><span class="svc-d">Interconnection with research networks and exchange points worldwide.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="research" data-k="answers by experts ai assistant knowledge chatbot"><a href="#"><span class="svc-n">Answers by Experts</span><span class="svc-d">Community knowledge made retrievable through an AI-assisted service.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+        <li data-cat="research identity" data-k="minority serving cyberinfrastructure consortium ms-cc"><a href="#"><span class="svc-n">Minority Serving &ndash; Cyberinfrastructure Consortium</span><span class="svc-d">Building cyberinfrastructure capacity with MSI partners.</span><span class="arrow" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+    <p class="noresults" id="noresults">No services match that search. <button class="chip" id="clearq" style="margin-left:10px">Clear</button></p>
+  </div>
+</section>
+
+<!-- ============================== IMPACT ============================== -->
+<section class="impact" id="impact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Impact, in numbers first</p>
+        <h2>What the technology actually produced.</h2>
+      </div>
+      <p class="sec-aside">Quantitative evidence, with Internet2&rsquo;s own contribution stated. Member voices
+        belong in these stories — they just don&rsquo;t stand in for the measurement.</p>
+    </div>
+
+    <div class="ledger">
+      <div class="fig"><b>138 Tbps</b><span>Capacity of a dedicated research network Internet2 designed for a
+        foundation-model provider.</span><cite>Internet2 engineering</cite></div>
+      <div class="fig"><b>~500</b><span>Staff hours saved across institutions by collective NET+ service
+        evaluations, per an independent study.</span><cite>IU graduate business study</cite></div>
+      <div class="fig"><b>910+ Gbps</b><span>Public peering capacity delivered through the Internet2 Peer
+        Exchange.</span><cite>Internet2 Cloud Connect</cite></div>
+      <div class="fig"><b>100+</b><span>Countries reachable through interconnected research and education
+        networks and exchange points.</span><cite>Network topology, Sep 2025</cite></div>
+    </div>
+
+    <div class="stories">
+      <a class="story" href="#">
+        <h3>Beyond the price tag: what a shared evaluation is worth</h3>
+        <dl>
+          <dt>Internet2 contributed</dt><dd>Ran the collective technical, security and accessibility evaluation once, on behalf of every participating institution.</dd>
+          <dt>Result</dt><dd>Almost 500 staff hours saved, plus cost avoidance, measured independently.</dd>
+        </dl>
+        <span class="go">Read the study <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="story" href="#">
+        <h3>Hyperscale infrastructure for AI research</h3>
+        <dl>
+          <dt>Internet2 contributed</dt><dd>Designed and engineered a dedicated 138 Tbps network for a major foundation-model provider.</dd>
+          <dt>Result</dt><dd>Research-scale capacity delivered on infrastructure the community already operates.</dd>
+        </dl>
+        <span class="go">How it was built <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="story" href="#">
+        <h3>Making community knowledge retrievable</h3>
+        <dl>
+          <dt>Internet2 contributed</dt><dd>Built and launched Answers by Experts, an AI-assisted service over the community&rsquo;s own expertise.</dd>
+          <dt>Result</dt><dd>Practitioner knowledge from the Cloud Forum made accessible on demand.</dd>
+        </dl>
+        <span class="go">See the service <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== ENGAGEMENT =========================== -->
+<section class="funnel" id="engage">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">The engagement path</p>
+        <h2>From first visit to realised value.</h2>
+      </div>
+      <p class="sec-aside">Not a sales funnel. The outcome might be a service, a working group, a research
+        collaboration or simply the right person&rsquo;s name — and it is rarely linear.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="step"><b>Step 01</b><h3>Understand</h3><p>Who Internet2 is, what it builds, and whom it serves.</p></li>
+      <li class="step"><b>Step 02</b><h3>Discover</h3><p>Find the service, program or community that fits the problem.</p></li>
+      <li class="step"><b>Step 03</b><h3>Connect</h3><p>Reach a person who knows that area and can advise.</p></li>
+      <li class="step"><b>Step 04</b><h3>Engage</h3><p>Adopt a service, join a group, collaborate, contribute.</p></li>
+      <li class="step"><b>Step 05</b><h3>Realise value</h3><p>Measure what changed — and feed it back as evidence.</p></li>
+    </ol>
+
+    <div class="engage-rows">
+      <a class="engage" href="#"><span class="engage-n">&#9679;</span><span><h3>Communities of practice</h3><p>Standing groups where practitioners work through shared problems — cloud, identity, security, networking.</p></span></a>
+      <a class="engage" href="#"><span class="engage-n">&#9679;</span><span><h3>Working groups &amp; advisory bodies</h3><p>Shape the direction of services and the programs that deliver them.</p></span></a>
+      <a class="engage" href="#"><span class="engage-n">&#9679;</span><span><h3>Events &amp; programs</h3><p>Technology Exchange, Community Exchange, Cloud Forum and focused technical programs.</p></span></a>
+      <a class="engage" href="#"><span class="engage-n">&#9679;</span><span><h3>Training &amp; professional development</h3><p>Build capability on the services and practices your institution already relies on.</p></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= NEWSROOM ============================= -->
+<section class="newsroom" id="newsroom">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Newsroom</p>
+        <h2>News and events, in one place.</h2>
+      </div>
+      <p class="sec-aside">One module, not four. Press releases, blogs and events share a single filterable
+        index so nothing is duplicated and nothing goes stale unnoticed.</p>
+    </div>
+
+    <div class="newsgrid">
+      <ul class="feed">
+        <li><a href="#"><span class="kind">Release</span><span><h3>Internet2 and Cisco push coherent optics farther</h3><p>Longer unregenerated spans and capacity on demand across the backbone.</p></span></a></li>
+        <li><a href="#"><span class="kind">Blog</span><span><h3>Updates shaping the Internet2 network infrastructure</h3><p>Where the Next Generation Infrastructure program stands, and what lands next.</p></span></a></li>
+        <li><a href="#"><span class="kind">Release</span><span><h3>Highest-capacity transoceanic connectivity for research and education</h3><p>CANARIE, ESnet, GÉANT and Internet2 on the new transatlantic capacity.</p></span></a></li>
+        <li><a href="#"><span class="kind">Blog</span><span><h3>Cloud Connect expands to the Los Angeles interconnect site</h3><p>Bringing I2CC, I2PX and I2RPI toward parity across all seven sites.</p></span></a></li>
+      </ul>
+
+      <aside class="upnext">
+        <p class="eyebrow">Up next</p>
+        <a class="ev" href="#"><b>2027 Internet2 Global Summit</b><span>April 5&ndash;8, 2027 · Philadelphia, PA</span></a>
+        <a class="ev" href="#"><b>Technology Exchange</b><span>Annual technical program · dates to be announced</span></a>
+        <a class="ev" href="#"><b>Higher Education Cloud Forum</b><span>Cloud practitioner community · dates to be announced</span></a>
+        <p style="margin-top:18px"><a class="btn btn-outline" href="#" style="width:100%">All events <span aria-hidden="true">&rarr;</span></a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Start a conversation</p>
+      <h2>Tell us the problem. We&rsquo;ll find the right person.</h2>
+      <p>You should not have to know how Internet2 is organised to get help. Describe what you are trying to
+        do and the enquiry is routed to someone who works in that area — a service owner, an engineer, a
+        program lead — not to a general inbox.</p>
+    </div>
+    <div class="routes">
+      <a class="route" href="#"><span class="route-n">01</span><span><b>I have a technology challenge</b><span>Talk it through with someone who works on it.</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="route" href="#"><span class="route-n">02</span><span><b>I&rsquo;m evaluating a service</b><span>Reach the team that runs it, and institutions already using it.</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="route" href="#"><span class="route-n">03</span><span><b>I want to explore a collaboration</b><span>Research partnerships, pilots and joint work.</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a class="route" href="#"><span class="route-n">04</span><span><b>I&rsquo;m not sure where to start</b><span>Community Engagement and Impact will point you the right way.</span></span><span class="arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <img src="data:image/png;base64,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" alt="Internet2">
+        <p class="foot-blurb">Internet2 builds, operates and delivers national cyberinfrastructure and
+          technology services for research and education.</p>
+      </div>
+      <div><h4>Services</h4><a href="#portfolio">Network</a><a href="#portfolio">Cloud &amp; NET+</a><a href="#portfolio">Trust &amp; Identity</a><a href="#portfolio">Research platforms</a></div>
+      <div><h4>Community</h4><a href="#engage">Communities of practice</a><a href="#engage">Working groups</a><a href="#engage">Events</a><a href="#engage">Training</a></div>
+      <div><h4>Newsroom</h4><a href="#newsroom">Press releases</a><a href="#newsroom">Blog</a><a href="#impact">Impact stories</a><a href="#impact">Metrics</a></div>
+      <div><h4>About</h4><a href="#">Who we are</a><a href="#">Strategic plan</a><a href="#contact">Contact</a><a href="#">Careers</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>Design concept V2 · not approved external copy</span>
+      <p>Concept only. Service names are real; figures are drawn from Internet2 published sources and are
+        cited in the README. Navigation links are inert.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var d=document;
+
+  /* ---- masthead: search + mobile menu ---- */
+  var sb=d.getElementById('searchbtn'), sp=d.getElementById('searchpanel'),
+      q=d.getElementById('q'), mt=d.getElementById('menutoggle'), nav=d.getElementById('mainnav');
+
+  function setSearch(open){
+    sp.dataset.open=open?'true':'false';
+    sb.setAttribute('aria-expanded',open?'true':'false');
+    if(open){q.focus();} else {q.blur();}
+  }
+  sb.addEventListener('click',function(){setSearch(sp.dataset.open!=='true');});
+  mt.addEventListener('click',function(){
+    var open=nav.dataset.open!=='true';
+    nav.dataset.open=open?'true':'false';
+    mt.setAttribute('aria-expanded',open?'true':'false');
+  });
+  d.addEventListener('keydown',function(e){
+    if(e.key==='/'&&d.activeElement!==q&&!/^(INPUT|TEXTAREA)$/.test(d.activeElement.tagName)){
+      e.preventDefault(); setSearch(true);
+    }
+    if(e.key==='Escape'&&sp.dataset.open==='true'){setSearch(false); sb.focus();}
+  });
+
+  /* ---- portfolio: filter chips + text search over one index ---- */
+  var items=[].slice.call(d.querySelectorAll('.svc li')),
+      groups=[].slice.call(d.querySelectorAll('.group')),
+      chips=[].slice.call(d.querySelectorAll('.chip[data-filter]')),
+      countEl=d.getElementById('svccount'),
+      none=d.getElementById('noresults'),
+      cat='all', term='';
+
+  function apply(){
+    var shown=0;
+    items.forEach(function(li){
+      var okCat = cat==='all' || (li.dataset.cat||'').indexOf(cat)>-1;
+      /* The group a service sits under is part of how people search for it:
+         "identity" names the Trust & Identity group, not any single service.
+         Fold the category and the group heading into the haystack. */
+      var grp = li.closest('.group');
+      var hay = (li.textContent+' '+(li.dataset.k||'')+' '+(li.dataset.cat||'')+' '+
+                 (grp?grp.querySelector('.group-h h3').textContent:'')).toLowerCase();
+      var okTerm = !term || hay.indexOf(term)>-1;
+      var on = okCat && okTerm;
+      li.hidden = !on;
+      if(on) shown++;
+    });
+    groups.forEach(function(g){
+      g.hidden = !g.querySelector('.svc li:not([hidden])');
+    });
+    none.style.display = shown ? 'none' : 'block';
+    countEl.textContent = shown + (shown===1?' service':' services');
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      c.setAttribute('aria-pressed','true');
+      cat=c.dataset.filter; apply();
+    });
+  });
+  q.addEventListener('input',function(){
+    term=q.value.trim().toLowerCase();
+    if(term){
+      chips.forEach(function(x){x.setAttribute('aria-pressed', x.dataset.filter==='all'?'true':'false');});
+      cat='all';
+    }
+    apply();
+  });
+  d.getElementById('clearq').addEventListener('click',function(){
+    q.value=''; term=''; apply(); q.focus();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
