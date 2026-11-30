@@ -67,9 +67,7 @@ three routes by intent:
 |---|---|---|
 | Talk it through with someone | Ready to talk, not ready to commit | Schedule a Q & A Consult |
 | Ask peers about a shared need | Wants the community, not a vendor | Ask Peers About Shared Needs |
-| Read up first | Not ready to talk to anyone | Download the NET+ Guide |
 | Send the NET+ team a note | Everything else | Contact NET+ page |
-| IT / Procurement / Technology providers | Knows their role, not their question | The three existing role pages |
 
 **Every destination already exists on internet2.edu.** The first three are the
 live Pardot assets linked from the current NET+ page; nothing new has to be
@@ -79,7 +77,6 @@ built, bought or stood up for this section to ship.
 |---|---|
 | Schedule a Q & A Consult | `www2.internet2.edu/l/66332/2022-02-21/g1wbqf` |
 | Ask Peers About Shared Needs | `www2.internet2.edu/l/66332/2022-02-21/g1wbqk` |
-| Download the NET+ Guide | `www2.internet2.edu/l/66332/2022-02-17/g1w9dh` |
 | Contact NET+ | `internet2.edu/cloud/internet2-net-plus-services/contact-net-plus/` |
 
 ## Not more cards
@@ -101,6 +98,33 @@ So the three routes are hairline-ruled rows, reusing the 2px top rule the news
 module already uses. Same information, one less box, and the card count on the
 page goes **down** by three rather than up. Reverting to cards is a one-line
 change (`.route` → `.card`) if you prefer them.
+
+## No duplication
+
+The questionnaire's objection to duplicated modules (Q01, Q02, Q12) applies to
+links as much as to news and events. A first pass of this funnel failed it: it
+repeated the three role links already in *Find your next step*, and restated
+the NET+ Guide already carried in *Featured resources*. Both are gone. The
+contact section now links nothing that appears anywhere else on the page.
+
+**Pre-existing repeats in v5.4, left alone.** These predate this pass and
+removing them is a restructure, not a minor tweak:
+
+| Destination | Appears in |
+|---|---|
+| `/services/#net-plus-cloud-services` | Find your next step, NET+ Services, FAQ |
+| `/community/community-group-list/` | Find your next step, Get involved, FAQ |
+| `spaces.at.internet2.edu/x/uIJYCw` | Find your next step, Get involved — **identical label both times** |
+| `/tag/net/` | News, FAQ |
+
+The working-groups link is the weakest of the four: *Explore working groups
+→* appears twice, word for word, and *Get involved* carries no link that
+*Find your next step* does not already carry. The FAQ repeats are defensible
+— an answer should contain its own link rather than send the reader hunting.
+
+Separately, seven in-page links point at `#contact`, four of them inside the
+FAQ. That is a funnel with several entrances rather than duplicated content,
+but it is worth a decision rather than an accident.
 
 ## Deliberately not changed
 
