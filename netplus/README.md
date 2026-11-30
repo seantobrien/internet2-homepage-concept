@@ -23,6 +23,7 @@ sections, no palette or type changes, no new dependencies.
 | 2 | Contact section | Rebuilt as a routed funnel (below) |
 | 3 | Stylesheet | Six rules appended to the existing V5 block, scoped to `.closing` |
 | 3b | Contact routes | Hairline rows, not cards — see *Not more cards* below |
+| 6 | NET+ by the numbers | Evaluation figure folded in; map resized — see below |
 | 4 | `<title>` | `Mockup v5` → `Mockup v5.5` |
 | 5 | Footer | `Version 5` → `Version 5.5` |
 
@@ -126,6 +127,48 @@ Separately, seven in-page links point at `#contact`, four of them inside the
 FAQ. That is a funnel with several entrances rather than duplicated content,
 but it is worth a decision rather than an accident.
 
+## NET+ by the numbers: one section, not three
+
+The section ran metrics → map → evaluation, 2,126px tall, with the map taking
+845px of it. That put `~500 average staff hours saved` — the page's strongest
+number, and the study the discovery questionnaire names as exemplary — about
+1,500px below the heading it belongs under, with a map wedged between them.
+
+Four changes, all reorder and resize. No copy was rewritten:
+
+1. **The evaluation figure moved up**, directly under the metric tiles with its
+   source note. It is the payoff of the numbers: here is the reach, here is
+   what it is worth to you.
+2. **`Shared work. Lasting value.` deleted.** It duplicated the section eyebrow
+   `Real participation. Shared value.` — same construction, same meaning. The
+   eyebrow `Evaluate together. Reclaim staff capacity.` was promoted to the
+   heading, since it names an action and a benefit instead of neither.
+3. **The map closes the section**, sized 980 → 760px wide (539 → 409px tall),
+   with the legend moved beneath it at map width rather than sitting above it
+   as a full-bleed white box wider than the thing it described.
+4. **The crop no longer clips its own caption.** The viewBox ended at y=605,
+   slicing "Insets are not to geographic scale" through the middle. Now
+   `0 112 900 484`, which ends cleanly below the Alaska and Hawaii labels. The
+   figcaption already carries that note in full.
+
+### The map asset carries more than the page shows
+
+The source PNG is a complete slide, not a map. It contains its own title, the
+figures **600+ institutions / 1,500+ agreements / 72 with 5+ services**, a full
+legend with the percentage splits, a **Northeast detail inset**, and its own
+source note. The page crops to the national map and re-types the rest in HTML
+around it — the heading, the legend, the percentages and the source line are
+all second copies of what is baked into the image, and three of the eight
+metric tiles are the image's own three headline numbers.
+
+Nothing duplicated is *visible* twice, so this is not a reader-facing defect.
+It matters for maintenance: re-export the map and the HTML silently diverges.
+Worth deciding which artefact owns those numbers before publication.
+
+The omitted Northeast inset is the more substantive loss — Washington to
+Boston is where the density is, and the figcaption currently apologises for
+leaving it out.
+
 ## Deliberately not changed
 
 - **The subnav still says "Contact NET+".** It matches the live site's IA and
@@ -169,7 +212,12 @@ the one promise on the page that only the organization can keep.
    remediation and contract protections" — NET+ is absent from its own story.
    Left unchanged on purpose: fixing it means asserting what NET+ actually did,
    which needs someone who knows, not a rewrite from the headline.
-5. **Not approved copy.** Headline and body are written to demonstrate the
+5. **Two metrics a reader cannot reconcile.** `600+ subscribing institutions`
+   and `205 participating R&E institutions` sit four tiles apart with no stated
+   relationship. Three of the eight tiles are CLASS figures. Grouping the tiles
+   by what they measure would help, but needs the definitions first — the
+   existing design note already asks for them.
+6. **Not approved copy.** Headline and body are written to demonstrate the
    funnel's structure and tone.
 
 ## Verified
