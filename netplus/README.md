@@ -4,6 +4,11 @@ A **minor-adjustment pass** over the supplied `NET-Plus-Landing-Page-v5_4.html`
 mockup. The brief was explicit: stay inside the confines of the existing
 internet2.edu site and the existing NET+ page, and change as little as possible.
 
+Adjustments are drawn from the *Internet2 Homepage & Landing Page Refresh —
+Discovery Questionnaire* (Sean O'Brien, November 2026). That document is about
+the Internet2 homepage, not the NET+ page, so it is applied here as principle
+rather than instruction.
+
 `v5.4` is committed first, unchanged, so every adjustment below is a reviewable
 diff: `git diff <baseline-commit> -- netplus/index.html`.
 
@@ -17,6 +22,7 @@ sections, no palette or type changes, no new dependencies.
 | 1 | Hero button | `Contact NET+` → `Talk with the NET+ team` |
 | 2 | Contact section | Rebuilt as a routed funnel (below) |
 | 3 | Stylesheet | Six rules appended to the existing V5 block, scoped to `.closing` |
+| 3b | Contact routes | Hairline rows, not cards — see *Not more cards* below |
 | 4 | `<title>` | `Mockup v5` → `Mockup v5.5` |
 | 5 | Footer | `Version 5` → `Version 5.5` |
 
@@ -76,6 +82,26 @@ built, bought or stood up for this section to ship.
 | Download the NET+ Guide | `www2.internet2.edu/l/66332/2022-02-17/g1w9dh` |
 | Contact NET+ | `internet2.edu/cloud/internet2-net-plus-services/contact-net-plus/` |
 
+## Not more cards
+
+The questionnaire is pointed about this, twice:
+
+> Generic AI-generated website aesthetics: Repetitive card-based layouts and
+> familiar treatments can make websites indistinguishable. (Q14)
+
+> My own concept, developed using Claude Code, exhibits some of those
+> tendencies. (Q15)
+
+v5.4 is already card-heavy — the *Find your next step* grids, the resources,
+the *How We're Different* points and the news module are all boxes in a row. A
+contact funnel built from three more bordered cards would have made that worse
+at the exact point on the page where the visitor is being asked to act.
+
+So the three routes are hairline-ruled rows, reusing the 2px top rule the news
+module already uses. Same information, one less box, and the card count on the
+page goes **down** by three rather than up. Reverting to cards is a one-line
+change (`.route` → `.card`) if you prefer them.
+
 ## Deliberately not changed
 
 - **The subnav still says "Contact NET+".** It matches the live site's IA and
@@ -86,6 +112,20 @@ built, bought or stood up for this section to ship.
   button in *Get involved* both reach it.
 - **No new sections, metrics, imagery or copy elsewhere.** The existing review
   notes and `pending` markers in v5.4 are untouched.
+
+## The caution this page cannot answer
+
+The questionnaire's *Additional considerations* section says it plainly:
+
+> A prominent contact button alone does not create an engagement strategy. We
+> need organizational ownership, effective inquiry routing, knowledgeable
+> people, timely follow-through, and a way to evaluate outcomes.
+
+Everything in this pass is the page-level half: it makes the offer, names the
+intents, and routes to destinations that exist. It cannot supply ownership,
+routing, follow-through or measurement. The `pending` reply-time marker is
+deliberately left visible as the page's hook into that organizational half —
+the one promise on the page that only the organization can keep.
 
 ## Open items
 
@@ -99,7 +139,13 @@ built, bought or stood up for this section to ship.
 3. **Peer-question routing is unverified.** The "Ask Peers" form is linked from
    the live page, but where its submissions land, and who answers, was not
    confirmed here.
-4. **Not approved copy.** Headline and body are written to demonstrate the
+4. **News blurbs do not state what NET+ contributed.** Q05 and Q07 ask that
+   readers understand Internet2's role, not just that a good outcome happened.
+   The Instructure story currently reads "How institutions worked together on
+   remediation and contract protections" — NET+ is absent from its own story.
+   Left unchanged on purpose: fixing it means asserting what NET+ actually did,
+   which needs someone who knows, not a rewrite from the headline.
+5. **Not approved copy.** Headline and body are written to demonstrate the
    funnel's structure and tone.
 
 ## Verified
