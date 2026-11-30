@@ -25,6 +25,7 @@ sections, no palette or type changes, no new dependencies.
 | 3b | Contact routes | Hairline rows, not cards — see *Not more cards* below |
 | 6 | NET+ by the numbers | Evaluation figure folded in; map resized — see below |
 | 7 | Page structure | Three sections cut or merged — see *Paring the page down* |
+| 8 | Map | Removed — see *The map is gone* |
 | 4 | `<title>` | `Mockup v5` → `Mockup v5.5` |
 | 5 | Footer | `Version 5` → `Version 5.5` |
 
@@ -170,6 +171,24 @@ The omitted Northeast inset is the more substantive loss — Washington to
 Boston is where the density is, and the figcaption currently apologises for
 leaving it out.
 
+## The map is gone
+
+Removed on the business knowledge owner's direction. Sized down twice over
+this pass (980 → 760 → 640px) and folded into the argument, it still read as
+the most expensive element on the page for what it returned.
+
+What went with it: the `<figure>`, the HTML legend, the figcaption carrying the
+percentage splits and the export note, and **30 dead CSS rules**. The CSS was
+audited rule by rule against the pre-removal file — 30 removed, all of them
+map rules, nothing else changed.
+
+**The page is now 165KB, down from 541KB.** The map was a 382KB base64 PNG,
+about 69% of the file. Two images remain: the hero mark and the logo wall.
+
+The source asset is unchanged in git history if the map is ever wanted on a
+service or community page, where it can be the subject rather than a passenger.
+Its Northeast inset — cropped out and never shown here — is still in that file.
+
 ## Paring the page down
 
 Measured at 1440×900 before any of this: **7,962px, 8.8 screens, 11 blocks.**
@@ -201,8 +220,9 @@ Its *Talk with NET+* button moved into the heading row of the merged section
 and its description was absorbed into the intro. The subnav item was removed
 and the FAQ's *Find ways to get involved* repointed to `#explore`.
 
-**Result: 6,827px, 7.6 screens, 9 blocks.** 1,135px and two sections removed,
-with no content dropped and no copy rewritten.
+**Result after the three cuts: 6,827px, 7.6 screens, 9 blocks.** Removing the
+map then took it to **6,168px, 6.9 screens** — 2.0 screens below where this
+pass started, with two sections gone.
 
 **Not taken:** deleting *Featured resources* (543px, zero links, all three
 items marked pending approval). It stays, so the NET+ Guide keeps a home on
@@ -210,7 +230,7 @@ the page and the contact funnel does not need a route restored for it.
 
 ### Still the largest block
 
-The merged section is 2,065px, 30% of the page. The remaining lever is the
+The merged section is 1,406px, 23% of the page. The remaining lever is the
 metric tiles: eight is a lot, three of them are CLASS figures, and
 `600+ subscribing institutions` against `205 participating R&E institutions`
 still cannot be reconciled by a reader. Cutting to five or six would take
