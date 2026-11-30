@@ -24,6 +24,7 @@ sections, no palette or type changes, no new dependencies.
 | 3 | Stylesheet | Six rules appended to the existing V5 block, scoped to `.closing` |
 | 3b | Contact routes | Hairline rows, not cards — see *Not more cards* below |
 | 6 | NET+ by the numbers | Evaluation figure folded in; map resized — see below |
+| 7 | Page structure | Three sections cut or merged — see *Paring the page down* |
 | 4 | `<title>` | `Mockup v5` → `Mockup v5.5` |
 | 5 | Footer | `Version 5` → `Version 5.5` |
 
@@ -168,6 +169,53 @@ Worth deciding which artefact owns those numbers before publication.
 The omitted Northeast inset is the more substantive loss — Washington to
 Boston is where the density is, and the figcaption currently apologises for
 leaving it out.
+
+## Paring the page down
+
+Measured at 1440×900 before any of this: **7,962px, 8.8 screens, 11 blocks.**
+
+The diagnostic that drove the cuts: **four sections took 3,905px — 49% of the
+page — and held one outbound link between them** (logo wall, How We're
+Different, Featured resources, NET+ by the numbers). Half the page was
+assertion with nowhere to go. The sections that actually routed people
+(Find your next step, FAQ, subnav) took 20%.
+
+Three changes, chosen by the business knowledge owner from five options:
+
+**1. NET+ by the numbers merged into How We're Different.** The four
+differentiator claims carried no evidence; the metrics carried no claim. They
+were one argument split across two sections, 2,615px apart. Now one `<section>`
+with one `<h2>`, in two bands: claims on the dark ground, evidence on the light
+one under a quiet `The evidence` eyebrow. The map lives inside that argument as
+proof of national reach rather than standing as its own block. Metric tiles,
+the evaluation figure and the map were all tightened; the map is now 640px wide
+(was 980 at the start of this pass).
+
+**2. Logo wall reduced to a strip.** Its heading and the *See all NET+ services*
+button now share one row, the wall is 560px and left-aligned with the heading
+rather than floating centred. 747 → 542px, same content, same single link.
+
+**3. Get involved folded into Find your next step.** It carried no link that
+*Find your next step* did not already carry — the duplication flagged earlier.
+Its *Talk with NET+* button moved into the heading row of the merged section
+and its description was absorbed into the intro. The subnav item was removed
+and the FAQ's *Find ways to get involved* repointed to `#explore`.
+
+**Result: 6,827px, 7.6 screens, 9 blocks.** 1,135px and two sections removed,
+with no content dropped and no copy rewritten.
+
+**Not taken:** deleting *Featured resources* (543px, zero links, all three
+items marked pending approval). It stays, so the NET+ Guide keeps a home on
+the page and the contact funnel does not need a route restored for it.
+
+### Still the largest block
+
+The merged section is 2,065px, 30% of the page. The remaining lever is the
+metric tiles: eight is a lot, three of them are CLASS figures, and
+`600+ subscribing institutions` against `205 participating R&E institutions`
+still cannot be reconciled by a reader. Cutting to five or six would take
+another ~120px and fix the contradiction — but that is a content decision
+needing the definitions the design note already asks for.
 
 ## Deliberately not changed
 
