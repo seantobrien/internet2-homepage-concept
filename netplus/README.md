@@ -203,6 +203,25 @@ The live page has exactly two button treatments, identical but for fill:
 The outline variant was the mockup's invention and has no counterpart on the
 live site, so secondary buttons are now the site's teal fill.
 
+Three details were then cleaned up rather than copied, because copying them
+exactly looked worse here than on the live site:
+
+- **The border no longer mismatches the fill.** The live theme puts a red
+  `#9f1a05` border on the teal button as well as the red one, which reads as a
+  mistake. Each button now carries a border in its own fill colour, so the
+  geometry is identical and the outline is invisible.
+- **Vertical padding is symmetric.** The live value is `12px 40px 7.2px` — a
+  compensation for artegrasans' metrics. Applied to Inter it just pushed the
+  label off-centre. Now `13px 30px`, with the 52px height kept.
+- **19px rather than 21px.** Inter is wider than artegrasans at the same size,
+  so 21px/600 read oversized and short labels sprawled. Height, weight, radius
+  and colour are unchanged; this is the one measurement deliberately off the
+  live value, and it should go back to 21px when the page is built on
+  internet2.edu with the real typeface.
+
+Hover now darkens the fill instead of underlining the label, and buttons carry
+a visible focus ring at a 3px offset.
+
 ### Tokens
 
 | | live | now |

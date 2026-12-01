@@ -35,10 +35,12 @@ html{scroll-behavior:smooth}h4{font-size:1.2rem;margin:0}.eyebrow{text-transform
    so it cannot load here. Rebuilt inside internet2.edu it applies on its own. */
 :root{--ink:#01000b;--red:#9f1a05;--accent-red:#9f1a05;--evidence-teal:#01616e;--i2-teal:#01616e}
 .wrap{width:min(1140px,calc(100% - 64px))}
-.button{font-size:21px;font-weight:600;line-height:1.2;border-radius:4px;padding:12px 40px 7.2px;min-height:52px;background:var(--i2-teal);color:#fff;border:1px solid var(--red)}
+.button{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.01em;border-radius:4px;padding:13px 30px;min-height:52px;background:var(--i2-teal);color:#fff;border:1px solid var(--i2-teal);text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
 .button.primary{background:var(--red);border-color:var(--red);color:#fff}
-.button:hover{text-decoration:underline}
-@media(max-width:560px){.button{font-size:18px;padding:11px 24px 7px;min-height:48px;width:100%}}
+.button:hover{text-decoration:none;background:#014a54;border-color:#014a54}
+.button.primary:hover{background:#7d1504;border-color:#7d1504}
+.button:focus-visible{outline:3px solid #116ab1;outline-offset:3px}
+@media(max-width:560px){.button{font-size:17px;padding:12px 22px;min-height:48px;width:100%}}
 /* V5.5: header matched to internet2.edu (measured live, 2026-12-01):
    80px white sticky bar, 0 2px 12px rgba(0,0,0,.3), 151px mark overhanging
    49px below the bar, nav at 18px/400 with chevrons, search at the right. */
