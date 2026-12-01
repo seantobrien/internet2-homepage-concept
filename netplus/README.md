@@ -27,6 +27,7 @@ sections, no palette or type changes, no new dependencies.
 | 7 | Page structure | Three sections cut or merged — see *Paring the page down* |
 | 8 | Map | Removed — see *The map is gone* |
 | 9 | Site header | Rebuilt against the live internet2.edu header |
+| 10 | Featured resources | Three real links added — see below |
 | 4 | `<title>` | `Mockup v5` → `Mockup v5.5` |
 | 5 | Footer | `Version 5` → `Version 5.5` |
 
@@ -171,6 +172,47 @@ Worth deciding which artefact owns those numbers before publication.
 The omitted Northeast inset is the more substantive loss — Washington to
 Boston is where the density is, and the figcaption currently apologises for
 leaving it out.
+
+## Featured resources now resolve
+
+All three items were `pending approval` placeholders with no links, which made
+this the only section on the page that returned nothing. All three now link,
+and the section goes from 0 outbound links to 3.
+
+| Card | Destination | Checked |
+|---|---|---|
+| State of the Cloud in Higher Education 2026 | Drive PDF, 233KB | anonymous download returns the PDF |
+| NET+ Claude Adoption Guide | Drive PDF, 3.9MB | anonymous download returns the PDF |
+| The NET+ Guide | the live Pardot form | HTTP 200 |
+
+Both Drive files are `UNLISTED` — anyone with the link, no sign-in. Verified by
+downloading each as an anonymous client and confirming real PDF bytes, not a
+request-access page.
+
+### Two titles were wrong, and one URL carried a tracking token
+
+**The report is 2026, not 2025.** The card read *2025 State of the Cloud*; the
+file is `State-of-Cloud-in-Higher-Education-2026-Executive-Summary.pdf`. It is
+also an executive summary, not the full report, so the card now says so.
+
+**The second card named the vendor, not the document.** It read *Getting
+started with Anthropic*; the file is `Internet2 NET+ Claude Adoption Guide
+v1.pdf`. Retitled to the document's own name, minus the redundant *Internet2*
+and the version suffix.
+
+**The supplied NET+ Guide URL carried a `_gl=` Google Analytics linker
+parameter** containing a GA client identifier and session timestamps from the
+browser it was copied in. It is a single-use cross-domain handoff token, so it
+is useless to anyone else and already expired — but it would have been baked
+into a public page and committed to a public repository. Stripped; the page
+uses the clean form URL, which is the one the live NET+ page already links to.
+
+### Worth deciding before publication
+
+Two of the three destinations are `drive.google.com`, not internet2.edu. Every
+other link on the page stays on Internet2 property. A Drive file can be moved,
+re-shared or deleted without anything on this page noticing, and the viewer is
+unbranded. Hosting both PDFs on internet2.edu would avoid that.
 
 ## The site header
 
