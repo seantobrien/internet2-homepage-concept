@@ -300,9 +300,12 @@ rather than floating centred. 747 → 542px, same content, same single link.
 
 **3. Get involved folded into Find your next step.** It carried no link that
 *Find your next step* did not already carry — the duplication flagged earlier.
-Its *Talk with NET+* button moved into the heading row of the merged section
-and its description was absorbed into the intro. The subnav item was removed
-and the FAQ's *Find ways to get involved* repointed to `#explore`.
+Its description was absorbed into the intro, the subnav item was removed and
+the FAQ's *Find ways to get involved* was repointed to `#explore`. Its *Talk
+with NET+* button briefly moved into that section's heading row and was then
+removed on the owner's direction — the hero button and the subnav already
+reach the contact section, so it was a third route to the same anchor from
+above the fold.
 
 **Result after the three cuts: 6,827px, 7.6 screens, 9 blocks.** Removing the
 map then took it to **6,168px, 6.9 screens** — 2.0 screens below where this
