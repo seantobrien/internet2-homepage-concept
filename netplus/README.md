@@ -28,6 +28,7 @@ sections, no palette or type changes, no new dependencies.
 | 8 | Map | Removed — see *The map is gone* |
 | 9 | Site header | Rebuilt against the live internet2.edu header |
 | 10 | Featured resources | Three real links added — see below |
+| 11 | Module conventions | CTAs below content; buttons, colours and width from the live page |
 | 4 | `<title>` | `Mockup v5` → `Mockup v5.5` |
 | 5 | Footer | `Version 5` → `Version 5.5` |
 
@@ -172,6 +173,65 @@ Worth deciding which artefact owns those numbers before publication.
 The omitted Northeast inset is the more substantive loss — Washington to
 Boston is where the density is, and the figcaption currently apologises for
 leaving it out.
+
+## Aligned to the live page's module conventions
+
+Measured from internet2.edu/cloud/internet2-net-plus-services/ on 2026-12-01.
+
+### CTA placement
+
+Every CTA on the live page sits **below** its content, left-aligned — *See All
+NET+ Services*, *Ask Peers About Shared Needs*, *Download the NET+ Guide*,
+*Read More*. None sits beside a heading, and the standard WordPress modules do
+not offer that placement. The mockup had two: *Browse NET+ news* and *See all
+NET+ services*. Both moved below their content; the `.rowheading` pattern and
+its CSS rule are gone.
+
+### Buttons
+
+The live page has exactly two button treatments, identical but for fill:
+
+| | live | mockup before | now |
+|---|---|---|---|
+| Primary fill | `#9f1a05` | `#a02109` | `#9f1a05` |
+| Secondary fill | `#01616e` | transparent outline | `#01616e` |
+| Text | white, 21px / 600 | inherit, ~16px / 750 | white, 21px / 600 |
+| Radius | 4px | 3px | 4px |
+| Padding | `12px 40px 7.2px` | `9px 17px` | `12px 40px 7.2px` |
+| Height | 52px | 46px | 52px |
+
+The outline variant was the mockup's invention and has no counterpart on the
+live site, so secondary buttons are now the site's teal fill.
+
+### Tokens
+
+| | live | now |
+|---|---|---|
+| Body / heading ink | `rgb(1,0,11)` | same |
+| Red | `#9f1a05` | same |
+| Teal | `#01616e` | same (was `#005c67`) |
+| Content container | 1140px | 1140px (was 1190) |
+
+### The typeface, which cannot be fixed here
+
+internet2.edu self-hosts **artegrasans** at
+`/wp-content/themes/fas-base/assets/fonts/artegrasans-{regular,semibold,bold}-webfont.woff2`,
+in weights 400, 600 and 700. It is served with
+`access-control-allow-origin: https://www2.internet2.edu`, so a page on
+github.io cannot load it — the browser refuses the cross-origin fetch. This
+mockup therefore stays on Inter.
+
+This is a hosting artefact, not a design decision: **rebuilt inside
+internet2.edu, the page picks up artegrasans on its own.** No licensing or
+procurement is needed; the font is already on the server.
+
+### Deliberately kept from the concept
+
+Alignment stopped where it would have cost the concept's own ideas: the tight
+heading tracking (`-.035em`, the live site uses `normal`), the hairline rules,
+the dark claims band, the metric tiles and the evidence palette all stay. The
+live page's own h2 scale is inconsistent — 45px/700 red beside 37px/400 ink —
+so matching it was not worth doing.
 
 ## Featured resources now resolve
 
