@@ -29,6 +29,7 @@ sections, no palette or type changes, no new dependencies.
 | 9 | Site header | Rebuilt against the live internet2.edu header |
 | 10 | Featured resources | Three real links added — see below |
 | 11 | Module conventions | CTAs below content; buttons, colours and width from the live page |
+| 12 | Logo wall | Rebuilt from the current roster deck as 23 individual marks |
 | 4 | `<title>` | `Mockup v5` → `Mockup v5.5` |
 | 5 | Footer | `Version 5` → `Version 5.5` |
 
@@ -173,6 +174,43 @@ Worth deciding which artefact owns those numbers before publication.
 The omitted Northeast inset is the more substantive loss — Washington to
 Boston is where the density is, and the figcaption currently apologises for
 leaving it out.
+
+## The logo wall, rebuilt
+
+The old wall was a single 700×350 PNG, ~112KB of base64, with one `sr-only`
+caption listing all its logos. Its own design note asked for approved artwork
+and a confirmed roster. Both now come from slide 11 of **NET+
+Overview-RENs-Connectors-v4**.
+
+Rather than drop in a flat screenshot, each logo was cropped out of the slide
+individually, trimmed to its own bounds and written to `netplus/logos/`. The
+module is a CSS grid of 23 `<img>` elements. That buys three things a single
+image cannot:
+
+- **It reflows.** Six columns at 1440px down to two on a phone, instead of one
+  wide image shrinking until the marks are unreadable.
+- **Every logo carries its name** in `alt`, so the roster is readable by screen
+  readers and by machines, rather than hidden in one long caption.
+- **The page HTML dropped from 165KB to 67KB.** The logos are 164KB across 23
+  files that load lazily and cache separately.
+
+**The tier colours are gone.** The slide outlines each logo in blue, orange or
+grey for *Higher Ed (no direct membership)*, *Connected Institutions* and
+*Direct Members Only*. Not relevant to this page, and meaningless without the
+legend, so the crops are inset past the border.
+
+### The roster changed
+
+Slide 11 lists **23** services; the old wall showed **25**.
+
+| | |
+|---|---|
+| On the old wall, not on slide 11 | Portkey, Cloud Infrastructure Community Program |
+| Renamed | Canvas → Instructure |
+
+CICP is a programme rather than a NET+ service, which may be why it is absent.
+Portkey is unexplained. Flagged in the page's design note; confirm before
+publication rather than treating the deck as settled.
 
 ## Aligned to the live page's module conventions
 
