@@ -26,6 +26,7 @@ sections, no palette or type changes, no new dependencies.
 | 6 | NET+ by the numbers | Evaluation figure folded in; map resized — see below |
 | 7 | Page structure | Three sections cut or merged — see *Paring the page down* |
 | 8 | Map | Removed — see *The map is gone* |
+| 9 | Site header | Rebuilt against the live internet2.edu header |
 | 4 | `<title>` | `Mockup v5` → `Mockup v5.5` |
 | 5 | Footer | `Version 5` → `Version 5.5` |
 
@@ -170,6 +171,47 @@ Worth deciding which artefact owns those numbers before publication.
 The omitted Northeast inset is the more substantive loss — Washington to
 Boston is where the density is, and the figcaption currently apologises for
 leaving it out.
+
+## The site header
+
+Rebuilt to match internet2.edu, measured from the live site on 2026-12-01
+rather than copied by eye. Values taken from the rendered page:
+
+| | internet2.edu | v5.4 header | now |
+|---|---|---|---|
+| Bar height | 80px | 73px | 80px |
+| Shadow | `0 2px 12px rgba(0,0,0,.3)` | none | same |
+| Mark | 151×115 SVG, overhangs 49px below the bar | text "INTERNET2" | same SVG, same overhang |
+| Nav size / weight | 18px / 400 | 14px / 700 | 18px / 400 |
+| Nav colour | `rgb(1,0,11)` | inherited `#15141b` | `rgb(1,0,11)` |
+| Dropdown chevrons | yes | no | yes, the site's own glyph |
+| Search | icon, right-aligned | absent | icon, right-aligned |
+| Third item | "Our Community" | "The Community" | "Our Community" |
+
+The mark is the site's own `I2-clr.svg`, inlined and stripped of its Inkscape
+metadata (4,354 → 3,893 bytes). Its red **2** descends below the bar, which is
+the header's most recognisable feature; the breadcrumb's top padding went to
+62px so page content clears it, matching the live site's 63px.
+
+Two deliberate departures:
+
+- **Container width stays at this page's 1190px**, not the site's 1260px, so
+  the header lines up with the content beneath it. The effect is that
+  everything sits about 35px further in than on internet2.edu; relative
+  spacing between nav items is within 5px of the real thing.
+- **The typeface is not matched.** internet2.edu sets `artegrasans`; this page
+  uses Inter. Licensing that face is a decision, not a markup change.
+
+Below 860px the mark stops overhanging and the nav wraps beneath it, as it did
+before. All six links stay reachable at every width — nothing is hidden behind
+a menu button, because a static mockup cannot open one.
+
+**Not reproduced: the dark red bar across the very top of the supplied
+screenshot.** It is not present on internet2.edu at 1440px, on either the NET+
+page or the homepage — no full-width element under 24px tall with a non-white
+background sits above the nav. It may be browser chrome, or a site alert that
+was live when the screenshot was taken. Worth confirming before anyone treats
+its absence here as a mismatch.
 
 ## The map is gone
 
